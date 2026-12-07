@@ -1,0 +1,28 @@
+{
+  "name": "archaz-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "node --test --test-isolation=none --test-reporter=tap tests/smoke.test.mjs",
+    "test:motion": "node --test --test-isolation=none tests/motion.test.mjs",
+    "test:pages": "node --test --test-isolation=none tests/pages.test.mjs",
+    "test:navigation": "node --test --test-isolation=none tests/navigation.test.mjs tests/sections.test.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
