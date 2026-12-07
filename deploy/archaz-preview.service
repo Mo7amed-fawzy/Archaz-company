@@ -1,0 +1,15 @@
+[Unit]
+Description=ARCHAZ Next.js preview
+
+[Service]
+Type=simple
+WorkingDirectory=/home/abdin_02/Mohamed_tips/tt/archaz
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /home/abdin_02/Mohamed_tips/tt/archaz/node_modules/next/dist/bin/next start --hostname 0.0.0.0 --port 3000
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+SyslogIdentifier=archaz-preview
+
+[Install]
+WantedBy=default.target

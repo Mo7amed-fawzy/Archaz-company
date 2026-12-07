@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const locale = getLocale((await params).locale);
   const description = text(locale, 'أركاز جروب: تصميم معماري وداخلي، تنفيذ وتشطيبات وأثاث حسب الطلب. اكتشف مشاريعنا وتحدّث معنا عن مساحتك القادمة.', 'ARCHAZ Group: architecture, interior design, fit-out and bespoke furniture. Explore our projects and start a conversation about your next space.');
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+    metadataBase: new URL('/', process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
     title: { default: text(locale, 'أركاز | من الفكرة إلى المساحة', 'ARCHAZ | From vision to space'), template: '%s | ARCHAZ' },
     description,
     openGraph: { siteName: 'ARCHAZ Group', description, locale: locale === 'ar' ? 'ar_EG' : 'en_GB', type: 'website', images: [{ url: sitePath('/images/design/MAHWxtujk0M.jpg'), alt: 'Jonathan Villa — ARCHAZ' }] },
