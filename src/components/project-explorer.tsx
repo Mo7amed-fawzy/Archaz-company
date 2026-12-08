@@ -113,7 +113,7 @@ export function ProjectExplorer({ projects, locale }: ProjectExplorerProps) {
       </div>
     </div>
     <p className="results-count" aria-live="polite">{text(locale, `عرض ${filtered.length} من ${projects.length} مشاريع مختارة`, `Showing ${filtered.length} of ${projects.length} selected projects`)}</p>
-    {filtered.length ? <div className="projects-grid">{filtered.map(project => <ProjectCard key={project.slug} project={project} locale={locale} onOpen={openProject} />)}</div> : <div className="empty-state"><h2>{text(locale, 'خلّينا نجرّب بحث تاني', 'Try a different search')}</h2><p>{text(locale, 'مفيش مشاريع مطابقة للاختيارات دي.', 'No projects match these filters.')}</p><button className="button" onClick={() => { setQuery(''); setCategory('all'); chooseDivision('all'); }}>{text(locale, 'عرض كل الأعمال', 'Reset filters')}</button></div>}
+    {filtered.length ? <div className="projects-grid featured-grid">{filtered.map(project => <ProjectCard key={project.slug} project={project} locale={locale} onOpen={openProject} />)}</div> : <div className="empty-state"><h2>{text(locale, 'خلّينا نجرّب بحث تاني', 'Try a different search')}</h2><p>{text(locale, 'مفيش مشاريع مطابقة للاختيارات دي.', 'No projects match these filters.')}</p><button className="button" onClick={() => { setQuery(''); setCategory('all'); chooseDivision('all'); }}>{text(locale, 'عرض كل الأعمال', 'Reset filters')}</button></div>}
     {selectedProject && <ProjectDetailsDialog key={selectedProject.slug} project={selectedProject} locale={locale} onClose={closeProject} />}
   </>;
 }
