@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useEffect, useRef, useState } from 'react';
+import { startTransition, useDeferredValue, useEffect, useRef, useState, ViewTransition } from 'react';
 import { categoryLabels, type Division, type Project, type ProjectCategory } from '@/lib/content';
 import { text, type Locale } from '@/lib/i18n';
 import { scrollToSection } from '@/lib/sections';
@@ -93,7 +93,7 @@ export function ProjectExplorer({ projects, locale }: ProjectExplorerProps) {
   }
 
   function chooseDivision(value: Division | 'all') {
-    setDivision(value);
+    startTransition(() => setDivision(value));
     const url = new URL(window.location.href);
     if (value === 'all') url.searchParams.delete('division');
     else url.searchParams.set('division', value);
@@ -108,12 +108,12 @@ export function ProjectExplorer({ projects, locale }: ProjectExplorerProps) {
       <div className="project-search-controls"><label className="search-field"><span className="sr-only">{text(locale, 'ابحث باسم المشروع أو البلد', 'Search project or country')}</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><input value={query} onChange={event => setQuery(event.target.value)} type="search" placeholder={text(locale, 'اسم المشروع أو البلد', 'Project or country')} /></label>
         <label className="select-field"><span className="sr-only">{text(locale, 'نوع المشروع', 'Project type')}</span><select value={category} onChange={event => {
           const value = event.target.value;
-          if (value === 'all' || value === 'residential' || value === 'commercial' || value === 'hospitality') setCategory(value);
+          if (value === 'all' || value === 'residential' || value === 'commercial' || value === 'hospitality') startTransition(() => setCategory(value));
         }}><option value="all">{text(locale, 'كل الأنواع', 'All types')}</option>{Object.entries(categoryLabels).map(([value, label]) => <option key={value} value={value}>{label[locale]}</option>)}</select></label>
       </div>
     </div>
     <p className="results-count" aria-live="polite">{text(locale, `عرض ${filtered.length} من ${projects.length} مشاريع مختارة`, `Showing ${filtered.length} of ${projects.length} selected projects`)}</p>
-    {filtered.length ? <div className="projects-grid featured-grid">{filtered.map(project => <ProjectCard key={project.slug} project={project} locale={locale} onOpen={openProject} />)}</div> : <div className="empty-state"><h2>{text(locale, 'خلّينا نجرّب بحث تاني', 'Try a different search')}</h2><p>{text(locale, 'مفيش مشاريع مطابقة للاختيارات دي.', 'No projects match these filters.')}</p><button className="button" onClick={() => { setQuery(''); setCategory('all'); chooseDivision('all'); }}>{text(locale, 'عرض كل الأعمال', 'Reset filters')}</button></div>}
+    {filtered.length ? <div className="projects-grid featured-grid">{filtered.map(project => <ViewTransition key={project.slug} default="project-reflow" enter="project-enter" exit="project-exit"><ProjectCard project={project} locale={locale} onOpen={openProject} /></ViewTransition>)}</div> : <ViewTransition enter="project-enter" exit="project-exit"><div className="empty-state"><h2>{text(locale, 'خلّينا نجرّب بحث تاني', 'Try a different search')}</h2><p>{text(locale, 'مفيش مشاريع مطابقة للاختيارات دي.', 'No projects match these filters.')}</p><button className="button" onClick={() => { setQuery(''); startTransition(() => setCategory('all')); chooseDivision('all'); }}>{text(locale, 'عرض كل الأعمال', 'Reset filters')}</button></div></ViewTransition>}
     {selectedProject && <ProjectDetailsDialog key={selectedProject.slug} project={selectedProject} locale={locale} onClose={closeProject} />}
   </>;
 }

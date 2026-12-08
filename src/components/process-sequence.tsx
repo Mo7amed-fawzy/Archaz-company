@@ -32,16 +32,26 @@ export function ProcessSequence({ children }: { children: ReactNode }) {
           continue;
         }
         if (!visible.has(path)) return;
-        animation = path.animate([
-          { strokeDashoffset: '1' },
-          { strokeDashoffset: '0' },
-        ], { duration: 650, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
+        const mark = path.closest<HTMLElement>('.process-mark');
+        if (!mark) return;
+        animation = mark.animate([
+          { transform: 'scale(1)', offset: 0 },
+          { transform: 'scale(.82)', offset: .55 },
+          { transform: 'scale(1)', offset: 1 },
+        ], { duration: 280, easing: 'cubic-bezier(.4, 0, .2, 1)' });
         animation.onfinish = () => {
-          complete(path);
           animation?.cancel();
-          animation = undefined;
-          next += 1;
-          advance();
+          animation = path.animate([
+            { strokeDashoffset: '1' },
+            { strokeDashoffset: '0' },
+          ], { duration: 460, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' });
+          animation.onfinish = () => {
+            complete(path);
+            animation?.cancel();
+            animation = undefined;
+            next += 1;
+            advance();
+          };
         };
         return;
       }

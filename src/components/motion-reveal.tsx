@@ -27,9 +27,9 @@ export function useReveal(ref: RefObject<HTMLElement | null>, delay = 0) {
         if (!entries.some(entry => entry.isIntersecting)) return;
         observer?.disconnect();
         animation = node.animate([
-          { opacity: 0, transform: 'translate3d(0, 38px, 0)' },
+          { opacity: 0, transform: 'translate3d(0, 24px, 0)' },
           { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-        ], { duration: 850, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' });
+        ], { duration: 600, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' });
         animation.onfinish = settle;
       }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
       observer.observe(node);

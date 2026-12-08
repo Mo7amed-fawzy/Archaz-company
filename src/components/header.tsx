@@ -12,6 +12,7 @@ export function Header({ locale }: { locale: Locale }) {
   const [activeSection, setActiveSection] = useState('home');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
   const languagePath = `/${otherLocale}#${activeSection}`;
 
@@ -45,6 +46,8 @@ export function Header({ locale }: { locale: Locale }) {
         if (target.getBoundingClientRect().top <= offset) current = target.id;
       }
       setActiveSection(current);
+      const scrollRange = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressRef.current?.style.setProperty('--page-progress', String(scrollRange > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollRange)) : 0));
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     function syncHash() { setActiveSection(sectionForHash(window.location.hash)); schedule(); }
@@ -67,6 +70,7 @@ export function Header({ locale }: { locale: Locale }) {
   }
 
   return <header className="site-header">
+    <span ref={progressRef} className="reading-progress" aria-hidden="true" />
     <div className="header-inner container"><Brand locale={locale} /><nav className="desktop-nav" aria-label={text(locale, 'أقسام الصفحة', 'Page sections')}>{navigationSections.map(section => <SectionAnchor key={section.id} locale={locale} section={section.id} aria-current={activeSection === section.id ? 'location' : undefined}>{section.label[locale]}</SectionAnchor>)}</nav><div className="header-actions"><Link href={languagePath} hrefLang={otherLocale} lang={otherLocale} className="language-link">{locale === 'ar' ? 'EN' : 'عربي'}</Link><SectionAnchor locale={locale} section="contact" className="button button-small header-contact">{text(locale, 'احكِ لنا عن مشروعك', 'Start a project')}</SectionAnchor><button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-haspopup="dialog" onClick={openMenu} aria-label={text(locale, 'فتح القائمة', 'Open menu')}><span className="menu-lines" aria-hidden="true"><span /><span /></span></button></div></div>
     <dialog ref={dialogRef} id="mobile-navigation" className="mobile-menu" aria-label={text(locale, 'أقسام الصفحة', 'Page sections')} onCancel={closeMenu} onClose={() => setMenuOpen(false)}>
       <div className="header-inner container mobile-menu-header"><Brand locale={locale} onNavigate={closeMenu} /><div className="header-actions"><Link href={languagePath} hrefLang={otherLocale} lang={otherLocale} className="language-link" onNavigate={closeMenu}>{locale === 'ar' ? 'EN' : 'عربي'}</Link><button ref={closeRef} className="menu-toggle" type="button" onClick={closeMenu} aria-label={text(locale, 'إغلاق القائمة', 'Close menu')}><span className="menu-lines is-open" aria-hidden="true"><span /><span /></span></button></div></div>
